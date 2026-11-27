@@ -4,7 +4,7 @@
 //  Ogni sprite: { scale, frames: [matrice, matrice, ...] }
 //  Una matrice è un array di stringhe, un carattere = un pixel.
 // ============================================================
-const MJ = (globalThis.MJ = globalThis.MJ || {});
+var MJ = (globalThis.MJ = globalThis.MJ || {});
 
 // Specchia una matrice orizzontalmente (per le animazioni a sinistra)
 MJ.mirrorRows = function (rows) {

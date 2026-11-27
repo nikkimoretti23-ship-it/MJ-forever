@@ -3,7 +3,7 @@
 //  SQUADRA FISICA — engine: input, loop, collisioni, particelle,
 //  suoni sintetizzati. Nessuna logica di gioco qui dentro.
 // ============================================================
-const MJ = (globalThis.MJ = globalThis.MJ || {});
+var MJ = (globalThis.MJ = globalThis.MJ || {});
 
 MJ.VIEW_W = 320;
 MJ.VIEW_H = 240;

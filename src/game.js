@@ -3,7 +3,7 @@
 //  SQUADRA FISICA — gameplay: mondo, IA, combattimento, boss, HUD
 //  Mossa speciale: piroetta 360° + bazooka che spazza via il boss.
 // ============================================================
-const MJ = (globalThis.MJ = globalThis.MJ || {});
+var MJ = (globalThis.MJ = globalThis.MJ || {});
 
 const DIRV = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] };
 
@@ -814,19 +814,49 @@ MJ.Game = {
     let last = performance.now(), acc = 0;
     const STEP = 1000 / 60;
     const self = this;
+    function showError(e) {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, MJ.VIEW_W, MJ.VIEW_H);
+      ctx.font = 'bold 8px monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = MJ.PALETTE.V;
+      ctx.fillText('ERRORE: ' + e.message, 8, 16);
+      ctx.fillStyle = MJ.PALETTE.H;
+      const lines = String(e.stack || '').split('\n').slice(1, 10);
+      for (let i = 0; i < lines.length; i++) ctx.fillText(lines[i].trim().slice(0, 55), 8, 30 + i * 11);
+    }
     function frame(now) {
-      acc += Math.min(100, now - last);
-      last = now;
-      while (acc >= STEP) {
-        self.update();
-        MJ.Input.endFrame();
-        acc -= STEP;
+      try {
+        acc += Math.min(100, now - last);
+        last = now;
+        while (acc >= STEP) {
+          self.update();
+          MJ.Input.endFrame();
+          acc -= STEP;
+        }
+        self.render(ctx);
+      } catch (e) {
+        showError(e);
       }
-      self.render(ctx);
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   },
 };
 
-window.addEventListener('load', function () { MJ.Game.boot(); });
+window.addEventListener('load', function () {
+  try {
+    MJ.Game.boot();
+  } catch (e) {
+    console.error(e);
+    const el = document.getElementById('game');
+    if (!el) return;
+    const ctx = el.getContext('2d');
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, el.width || 320, el.height || 240);
+    ctx.font = 'bold 10px monospace';
+    ctx.fillStyle = '#e05050';
+    ctx.fillText('ERRORE AVVIO: ' + e.message, 8, 20);
+  }
+});

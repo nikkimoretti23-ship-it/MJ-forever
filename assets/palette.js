@@ -4,7 +4,7 @@
 //  Ogni carattere nelle matrici sprite corrisponde a un colore.
 //  '.' = trasparente
 // ============================================================
-const MJ = (globalThis.MJ = globalThis.MJ || {});
+var MJ = (globalThis.MJ = globalThis.MJ || {});
 
 MJ.PALETTE = {
   '.': null,

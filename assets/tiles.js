@@ -4,7 +4,7 @@
 //  Ogni tile è 16x16 px. Il dettaglio è deterministico (hash
 //  dalle coordinate) così la città è sempre identica.
 // ============================================================
-const MJ = (globalThis.MJ = globalThis.MJ || {});
+var MJ = (globalThis.MJ = globalThis.MJ || {});
 
 MJ.TILE = 16;
 
