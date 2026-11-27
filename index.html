@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOONWALKER CITY — RPG Pixel Art</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrap">
+    <h1 id="logo">MOONWALKER CITY</h1>
+    <canvas id="game" width="320" height="240"></canvas>
+    <p id="hint">
+      Frecce / WASD: muoviti &nbsp;·&nbsp; SPAZIO/J: pugno &nbsp;·&nbsp; K: piroetta 360° &nbsp;·&nbsp; L: bazooka &nbsp;·&nbsp; M: musica
+    </p>
+  </div>
+
+  <!-- SQUADRA ASSET: palette, sprite, tileset -->
+  <script src="assets/palette.js"></script>
+  <script src="assets/sprites.js"></script>
+  <script src="assets/tiles.js"></script>
+
+  <!-- SQUADRA FISICA: engine e gameplay -->
+  <script src="src/engine.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
